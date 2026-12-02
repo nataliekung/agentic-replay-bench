@@ -1,0 +1,55 @@
+{
+  "requests": 826,
+  "requests_ok": 826,
+  "requests_in_started_jobs": 1002,
+  "unlabelled_requests": 0,
+  "makespan_s": 1815.940033376,
+  "jobs_started": 73,
+  "jobs_complete": 59,
+  "jobs_per_hour_per_gpu": 116.96421472967299,
+  "job_latency_mean_s": 413.7878318802034,
+  "jobs_per_hour_per_user": 8.700110836130735,
+  "prefill_tokens_total": 28964101,
+  "prefill_tokens_reused": 6219584,
+  "prefill_tokens_new": 22744517,
+  "prefill_reuse_ratio": 0.21473423255912552,
+  "ttft_resumed_after_tool": {
+    "[0,1)s": {
+      "n": 436,
+      "mean_ms": 8631.198360233944,
+      "p50_ms": 8802.11902,
+      "p90_ms": 18685.651160999998
+    },
+    "[1,10)s": {
+      "n": 189,
+      "mean_ms": 7282.278309328041,
+      "p50_ms": 5042.265082,
+      "p90_ms": 17338.366747
+    },
+    "[10,60)s": {
+      "n": 62,
+      "mean_ms": 11448.431038612904,
+      "p50_ms": 10858.822,
+      "p90_ms": 23279.646256
+    },
+    "[60,inf)s": {
+      "n": 25,
+      "mean_ms": 9969.865964559998,
+      "p50_ms": 7602.410656,
+      "p90_ms": 22407.137279
+    },
+    "all": {
+      "n": 712,
+      "mean_ms": 8565.45289190028,
+      "p50_ms": 7926.852478999999,
+      "p90_ms": 19257.512871
+    }
+  },
+  "engine_counters": {
+    "vllm:prefix_cache_queries": 29097064.0,
+    "vllm:prefix_cache_hits": 6219712.0,
+    "vllm:num_preemptions": 6.0,
+    "vllm:prompt_tokens": 29097064.0,
+    "vllm:prompt_tokens_cached": 6219712.0
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "arm": "base",
+  "rep": 2,
+  "written_at": "2026-12-01T13:45:54+00:00",
+  "gpu": [
+    {
+      "name": "NVIDIA H200",
+      "driver_version": "580.178.04",
+      "memory_total": "143771 MiB",
+      "vbios_version": "96.00.D0.00.03"
+    }
+  ],
+  "engine": {
+    "vllm_version": "0.34.1rc1.dev290+g20da5d198",
+    "torch_cuda": "2.14.0+cu130 13.0"
+  },
+  "model": {
+    "id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "weights_sha256": {
+      "model-00001-of-00005.safetensors": "d5896122818183507065a14a89ab73d7c90784031154ad074896049c30f607d7",
+      "model-00002-of-00005.safetensors": "9a29f7c79ee4a1e5902d54bd8197bd28a4facd1f7b79c71c2321dee7a758e34b",
+      "model-00003-of-00005.safetensors": "eb5ff94ab9f166bee2bde126be1685b655f9857949505ab9ef0f20b522e6f200",
+      "model-00004-of-00005.safetensors": "03e5a8f00169473ee4be2b67cf8ce228bd13ea708b211424c7527ad2a062900c",
+      "model-00005-of-00005.safetensors": "00fc0074a30b3f49de8ac046752beeb14efe64c145ff83879c04888b6c1a51d8"
+    }
+  },
+  "client": {
+    "aiperf": "0.14.0"
+  },
+  "params": {
+    "engine": "vllm",
+    "engine_args": "Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --served-model-name Qwen/Qwen3-8B --dtype bfloat16 --max-model-len 65536 --hf-overrides {\"rope_parameters\":{\"rope_type\":\"yarn\",\"rope_theta\":1000000,\"factor\":2.0,\"original_max_position_embeddings\":32768},\"max_position_embeddings\":65536} --enable-prefix-caching --enable-prompt-tokens-details --gpu-memory-utilization 0.90 --seed 0 --host 127.0.0.1 --port 8000 --num-gpu-blocks-override 6144",
+    "proxy_args": "--upstream http://127.0.0.1:8000 --port 8100 --policy none --priority 50 --retain-seconds 30",
+    "aiperf_args": "--model Qwen/Qwen3-8B --tokenizer Qwen/Qwen3-8B --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --endpoint-type chat --streaming --url http://127.0.0.1:8100 --custom-dataset-type tracelab --input-file data/subsets/gpu-s0-n256.jsonl --no-fixed-schedule --concurrency 16 --num-conversations 256 --inter-turn-delay-cap-seconds 120 --random-seed 7 --extra-inputs ignore_eos:true --artifact-dir <run_dir>/aiperf --export-level raw --ui none --benchmark-duration 1800",
+    "engine_build": "vllm-20da5d1983-wheel-20da5d1983-files-5b83020b599b.32430522fe50.6717b51af568.60a65ff57472.ff998bba6926.absent.absent",
+    "kv_blocks": "6144"
+  },
+  "trace": {
+    "path": "gpu-s0-n256.jsonl",
+    "sha256": "7b7bb2c9920319b0acfbec86b0db117c839a80ea48458eb9d027dedeed434bf4",
+    "meta": {
+      "source": "syfi_coding_trace.jsonl.gz",
+      "source_sha256": "11ce51ec0a25e3d1d95b025bca2f7d1647e47571eb7cc968acd5fc64d4b4fb65",
+      "output_sha256": "7b7bb2c9920319b0acfbec86b0db117c839a80ea48458eb9d027dedeed434bf4",
+      "params": {
+        "sessions": 256,
+        "seed": 0,
+        "providers": [
+          "claude",
+          "codex"
+        ],
+        "max_context": 65536,
+        "min_rounds": 5,
+        "max_rounds": 200,
+        "min_spawn_ms": 10000
+      },
+      "eligible_roots": 1811,
+      "root_sessions": 256,
+      "subagent_sessions": 3,
+      "rows": 4160,
+      "input_tokens": 131291521,
+      "prefix_tokens": 121485636,
+      "recorded_prefix_tokens": 117632198,
+      "prefix_restored_rows": 3222,
+      "tool_calls": 4981
+    }
+  }
+}
