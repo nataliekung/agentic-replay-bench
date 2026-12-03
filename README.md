@@ -22,8 +22,9 @@ The load generator is [AIPerf](https://github.com/ai-dynamo/aiperf) (its built-i
   response completes plus the recorded idle gap, clamped by `--inter-turn-delay-cap-seconds`.
   Trace datasets otherwise default to AIPerf's open-loop fixed schedule.
 - `--concurrency N` is N concurrent sessions; a slot is released when a session and its
-  subagents finish. `--num-conversations` equals the number of root sessions, so every
-  recorded round is sent exactly once.
+  subagents finish. `--num-conversations` equals the number of root sessions, so no
+  session is replayed twice. With `MAX_DURATION_S` set, the run ends when the window
+  closes, usually before every session has started.
 - Prompts are random tokens with block-level prefix identity reconstructed from the
   prefix split, so prefix reuse follows the trace without any original content.
 - The corpus records how much of each prompt the provider's cache served, not how
@@ -50,6 +51,29 @@ curl -L -o data/tracelab-v0.0.2/syfi_coding_trace.jsonl.gz \
 ENGINE=mock ARM=pr-hint REP=1 SUBSET=data/subsets/dry.jsonl CONCURRENCY=4 DELAY_CAP_S=2 \
   scripts/run_arm.sh
 .venv/bin/python -m pytest tests -q
+```
+
+## Reproducing stage 1
+
+```bash
+.venv/bin/tracelab-subset data/tracelab-v0.0.2/syfi_coding_trace.jsonl.gz \
+  -o data/subsets/gpu-s0-n256.jsonl --sessions 256 --seed 0
+sha256sum data/subsets/gpu-s0-n256.jsonl   # must match the Setup table of the report
+export SUBSET=data/subsets/gpu-s0-n256.jsonl MAX_DURATION_S=1800
+export BASE_PY=... PR_PY=...   # engine venvs: vLLM at the PR's merge base, and at the PR head
+for kv in 6144 7680 9216; do
+  for arm in base pr-hint; do ARM=$arm REP=1 KV_BLOCKS=$kv scripts/run_arm.sh; done
+done
+ARM=pr REP=1 KV_BLOCKS=7680 scripts/run_arm.sh
+```
+
+Repeat with `REP=2` and `REP=3`, shuffling the seven runs inside each replicate. The
+other knobs (`CONCURRENCY=16`, `DELAY_CAP_S=120`, `RETAIN_S=30`, `RETAIN_PRIORITY=50`,
+`SEED=7`) are the script defaults. `ENGINE_DESC` is an optional free-form build label
+recorded as `engine_build` in the manifest. Then regenerate the report block:
+
+```bash
+.venv/bin/replay-report runs/*/ --into docs/stage1-report.md
 ```
 
 ## Results

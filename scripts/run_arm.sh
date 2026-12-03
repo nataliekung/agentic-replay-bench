@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One replay run of one arm: engine -> proxy -> AIPerf -> manifest -> metrics.
 #
-#   ARM=base|pr|pr-hint  REP=1  SUBSET=data/subsets/gpu-s0-n64.jsonl  scripts/run_arm.sh
+#   ARM=base|pr|pr-hint  REP=1  SUBSET=data/subsets/gpu-s0-n256.jsonl  scripts/run_arm.sh
 #
 # ENGINE=mock runs the same pipeline against AIPerf's mock server on CPU.
 set -euo pipefail
